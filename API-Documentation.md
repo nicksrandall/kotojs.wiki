@@ -4,41 +4,41 @@
 
 #### Creation: 
 
-* [[koto|apiv2#d3chartname-options]]
+* [[koto|#kotochartname-options]]
 
 #### Extension
 
-* [[koto(chartName).extend|apiv2#d3chartcharttypeextendname-protoprops-staticprops]]
+* [[koto(chartName).extend|#kotochartcharttypeextendname-protoprops-staticprops]]
 
 #### Instantiation:
 
-* [[&lt;selection&gt;.chart|apiv2#selectionchartchartname]]
+* [[&lt;selection&gt;.chart|#selectionchartchartname]]
 
 #### Instance methods:
 
-* [[&lt;instance&gt;.trigger|apiv2#instancetriggername]]
-* [[&lt;instance&gt;.on|apiv2#instanceonname-callback-context]]
-* [[&lt;instance&gt;.once|apiv2#instanceoncename-callback-context]]
-* [[&lt;instance&gt;.off|apiv2#instanceoffname-callback-context]]
-* [[&lt;instance&gt;.layer|apiv2#instancelayername-selection-options]]
-* [[&lt;instance&gt;.unlayer|apiv2#instanceunlayername]]
-* [[&lt;instance&gt;.draw|apiv2#instancedrawdata]]
-* [[&lt;instance&gt;.transform|apiv2#instancetransformdata]]
-* [[&lt;instance&gt;.attach|apiv2#instanceattachattachmentname-chart]]
+* [[&lt;instance&gt;.trigger|#instancetriggername]]
+* [[&lt;instance&gt;.on|#instanceonname-callback-context]]
+* [[&lt;instance&gt;.once|#instanceoncename-callback-context]]
+* [[&lt;instance&gt;.off|#instanceoffname-callback-context]]
+* [[&lt;instance&gt;.layer|#instancelayername-selection-options]]
+* [[&lt;instance&gt;.unlayer|#instanceunlayername]]
+* [[&lt;instance&gt;.draw|#instancedrawdata]]
+* [[&lt;instance&gt;.transform|#instancetransformdata]]
+* [[&lt;instance&gt;.attach|#instanceattachattachmentname-chart]]
 
 ### Layer
 
 #### Creation
 
-* [[&lt;selection&gt;.layer|apiv2#selectionlayeroptions]]
+* [[&lt;selection&gt;.layer|#selectionlayeroptions]]
 
 #### Instance Methods:
 
-* [[&lt;instance&gt;.draw|apiv2#instancedraw]]
-* [[&lt;instance&gt;.on|apiv2#instanceoneventname-handler]]
-* [[&lt;instance&gt;.off|apiv2#instanceoffeventname-handler]]
-* [[&lt;instance&gt;.dataBind|apiv2#instancedatabinddata]]
-* [[&lt;instance&gt;.insert|apiv2#instanceinsert]]
+* [[&lt;instance&gt;.draw|#instancedraw]]
+* [[&lt;instance&gt;.on|#instanceoneventname-handler]]
+* [[&lt;instance&gt;.off|#instanceoffeventname-handler]]
+* [[&lt;instance&gt;.dataBind|#instancedatabinddata]]
+* [[&lt;instance&gt;.insert|#instanceinsert]]
 
 <hr>
 
