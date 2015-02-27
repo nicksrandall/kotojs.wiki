@@ -4,41 +4,41 @@
 
 #### Creation: 
 
-* [[koto|#kotochartname-options]]
+* [[koto|API-Documentation#kotochartname-options]]
 
 #### Extension
 
-* [[koto(chartName).extend|#kotochartcharttypeextendname-protoprops-staticprops]]
+* [[koto(chartName).extend|API-Documentation#kotochartcharttypeextendname-protoprops-staticprops]]
 
 #### Instantiation:
 
-* [[&lt;selection&gt;.chart|#selectionchartchartname]]
+* [[&lt;selection&gt;.chart|API-Documentation#selectionchartchartname]]
 
 #### Instance methods:
 
-* [[&lt;instance&gt;.trigger|#instancetriggername]]
-* [[&lt;instance&gt;.on|#instanceonname-callback-context]]
-* [[&lt;instance&gt;.once|#instanceoncename-callback-context]]
-* [[&lt;instance&gt;.off|#instanceoffname-callback-context]]
-* [[&lt;instance&gt;.layer|#instancelayername-selection-options]]
-* [[&lt;instance&gt;.unlayer|#instanceunlayername]]
-* [[&lt;instance&gt;.draw|#instancedrawdata]]
-* [[&lt;instance&gt;.transform|#instancetransformdata]]
-* [[&lt;instance&gt;.attach|#instanceattachattachmentname-chart]]
+* [[&lt;instance&gt;.trigger|API-Documentation#instancetriggername]]
+* [[&lt;instance&gt;.on|API-Documentation#instanceonname-callback-context]]
+* [[&lt;instance&gt;.once|API-Documentation#instanceoncename-callback-context]]
+* [[&lt;instance&gt;.off|API-Documentation#instanceoffname-callback-context]]
+* [[&lt;instance&gt;.layer|API-Documentation#instancelayername-selection-options]]
+* [[&lt;instance&gt;.unlayer|API-Documentation#instanceunlayername]]
+* [[&lt;instance&gt;.draw|API-Documentation#instancedrawdata]]
+* [[&lt;instance&gt;.transform|API-Documentation#instancetransformdata]]
+* [[&lt;instance&gt;.attach|API-Documentation#instanceattachattachmentname-chart]]
 
 ### Layer
 
 #### Creation
 
-* [[&lt;selection&gt;.layer|#selectionlayeroptions]]
+* [[&lt;selection&gt;.layer|API-Documentation#selectionlayeroptions]]
 
 #### Instance Methods:
 
-* [[&lt;instance&gt;.draw|#instancedraw]]
-* [[&lt;instance&gt;.on|#instanceoneventname-handler]]
-* [[&lt;instance&gt;.off|#instanceoffeventname-handler]]
-* [[&lt;instance&gt;.dataBind|#instancedatabinddata]]
-* [[&lt;instance&gt;.insert|#instanceinsert]]
+* [[&lt;instance&gt;.draw|API-Documentation#instancedraw]]
+* [[&lt;instance&gt;.on|API-Documentation#instanceoneventname-handler]]
+* [[&lt;instance&gt;.off|API-Documentation#instanceoffeventname-handler]]
+* [[&lt;instance&gt;.dataBind|API-Documentation#instancedatabinddata]]
+* [[&lt;instance&gt;.insert|API-Documentation#instanceinsert]]
 
 <hr>
 
