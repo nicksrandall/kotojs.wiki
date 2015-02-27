@@ -129,7 +129,6 @@ Instantiate a chart or return the chart that the current selection belongs to.
 **Parameters:**
 
 * `name` - <string> The name of the chart to instantiate. If the name is unspecified, this method will return the chart that the current selection belongs to.
-* `options` - <object> The options to use when instantiating the new chart.
 
 **Returns:**
 A reference to this chart (chainable.)
@@ -386,7 +385,7 @@ data (optionally modified by the chart's `Chart#transform` method.
 * `options` - <object> Options to be forwarded to the `Layer` constructor:
   * `dataBind` - <function> The function that sets up the selection and binds data to it using the d3 `.data()` function. Must return that binding. `dataBind` takes one argument which is the `data` that `draw` was called with, transformed if the `transform` method was defined. The context of the `dataBind` method is the base of the layer.
   * `insert` - <function> The function that gets called once the d3 `.enter()` method is executed. Note that happens internally. The context of the insert function is the entered selection.
-  * `events` - <object> An object specifying [lifecycle events](wiki/lifecycle-events). Keys are the event names and the values are the callbacks.
+  * `events` - <object> An object specifying [lifecycle events](wiki/lifecycle-events). Keys are the event names and the values are the callbacks. You can also define these events using the familiar 'on' syntax.
 
 **Uses:**
 
@@ -416,16 +415,10 @@ koto.chart("MyChart", function (Chart) {
         // setting the data-driven attributes here - those happen
         // on the enter event.
         return this.append("rect");
-      },
-      events: {
-        // when new data enters, set its x attribute
-        // according to the value of the datum.
-        enter: function() {
-          this.attr("x", function(d) {
-            return d.value;
-          });
-        }
       }
+    })
+    .on('enter', function () {
+      //`this` is the 'enter' selection
     });
   }
 });
@@ -567,7 +560,9 @@ koto.chart("BarChart", classFn);
 koto.chart("PieChart", classFn);
 
 koto.chart.("SuperChart", function (Chart) {
-  initialize: function() {
+  return SuperChart extends Chart {
+  constructor(selection) {
+    super(selection);
 
     // initialize a bar chart
     var bar = this.base.append("g").classed("bar", true)
@@ -671,13 +666,12 @@ var layer = d3.select("#vis")
     },
     insert: function() {
       return this.append("rect");
-    },
-    events: {
-      enter: function() {
-        this.attr("x", function(d) { return d.value; })
-      }
     }
   });
+
+layer.on('enter', function() {
+  this.attr("x", function(d) { return d.value; })
+});
 
 // render the layer
 layer.draw([1,2,3]);
@@ -707,7 +701,8 @@ Example:
 ```javascript
 koto.chart("MyChart", function (Chart) {
   return class MyChart extends Chart {
-  constructor() {
+  constructor(selection) {
+    super(selection);
 
     // define a new test layer
     var layer = this.layer("layer1", this.base.append("g"), {
