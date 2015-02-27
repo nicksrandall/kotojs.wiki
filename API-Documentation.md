@@ -4,11 +4,11 @@
 
 #### Creation: 
 
-* [[koto|API-Documentation#kotochartname-options]]
+* [[koto|API-Documentation#kotochartname-classfn]]
 
 #### Extension
 
-* [[koto(chartName).extend|API-Documentation#kotochartcharttypeextendname-protoprops-staticprops]]
+* [[koto(chartName).extend|API-Documentation#kotochartchartnameextendname-classfn]]
 
 #### Instantiation:
 
