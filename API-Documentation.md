@@ -40,58 +40,49 @@
 * [[&lt;instance&gt;.dataBind|API-Documentation#instancedatabinddata]]
 * [[&lt;instance&gt;.insert|API-Documentation#instanceinsert]]
 
-<hr>
 
 ## Chart
 
-#### `koto.chart(name, classFn)`
+### `Creating a koto chart`
 
 **Description:**
 
-Create a new chart constructor or return a previously-created chart
-constructor.
-
-**Parameters:**
-
-* `name` - <string> name If no other arguments are specified, return the previously-created chart with this name.
-* `classFn` - <function> If specified, the returned chart class will be registered with given name.
-
-**Returns:**
-A chart constructor.
+All charts extend the `koto.Base` class (or another koto chart). We attach all chart constructors to the global `koto` variable.
 
 **Uses:**
 
 Sample chart creation:
 
 ```javascript
-koto.chart('MyChartName', function (Chart) {
-  return class MyChartName extends Chart {
-    constructor(selection, chartOptions){
-      super(selection, chartOptions);
-      // initialize chart here
-    }
+class MyChartName extends koto.Base {
+  constructor(selection){
+    super(selection);
+    // initialize chart here
   }
-});
+  // optionally over-ride methods
+  transform(data){
+    return data.reverse();
+  }
+}
+
+// we attach everything to the global `koto` variable
+koto.MyChartName = MyChartName;
 ```
 
-<hr>
 
-### `koto.chart(chartName).extend(name, classFn)`
+### `Koto[chartName].extend(Object || function)`
 
 **Description:**
 
-Create a new `Chart` constructor with the provided options acting as
-"overrides" for the default chart instance methods. Allows for basic
-inheritance so that new chart constructors may be defined in terms of
-existing chart constructors.
+Create a new koto chart constructor with the provided options acting as 'overrides' for the default chart instance methods. Allows for basic inheritance so that new chart constructors may be defined in terms of existing chart constructors. This is usefull if you would like to extend a chart and you don't have ES6 available to you.
 
 **Parameters:**
 
-* `name` - <string> Identifier for the new Chart constructor.
-* `classFn` - <function> If specified, the returned chart class will be registered with given name.
+* `Object` - <object> An object with an initialize method and any other method over-rides.
+* `Function` - <function> An initialize (constructor) function for chart.
 
 **Returns:**
-A chart instance.
+A koto chart constructor function.
 
 **Uses:**
 
@@ -100,66 +91,18 @@ Example:
 ```javascript
 
 // define a new chart type:
-koto.chart("MyChart", classfn);
+koto.BarChart = classFn;
 
-// extend it:
-koto.chart("MyChart").extend("MyExtendedChart", function (MyChart) {
-  return class MyExtendedChart extends MyChart {
-    constructor(selection, chartOptions){
-      super(selection, chartOptions);
-      // initialize chart here
-    }
-  }
+// extend it with initialize function:
+koto.ExtendedBarChart = koto.BarChart.extend(function () {
+  var chart = this; // this is a BarChart instance;
 });
 
 // create an extended chart type instance:
-var chart = d3.select("#vis")
-  .append("svg")
-  .chart("MyExtendedChart");
+var chart = new koto.ExtendedBarChart(d3.select('#vis'));
 ```
 
-<hr>
 
-#### `<selection>.chart(chartName)`
-
-**Description:**
- 
-Instantiate a chart or return the chart that the current selection belongs to.
-
-**Parameters:**
-
-* `name` - <string> The name of the chart to instantiate. If the name is unspecified, this method will return the chart that the current selection belongs to.
-
-**Returns:**
-A reference to this chart (chainable.)
-
-**Uses:**
-
-There are two types of uses for the `.chart` method when called on a selection:
-
-1. To initialize a chart from a selection. For example:
-
-```javascript
-var chart = d3.select("div#vis")
-  .append("svg")
-  .attr("width", 200)
-  .attr("height", 200)
-  .chart("BarChart"); // assuming we've defined a BarChart chart type.
-```
-
-2. To retrieve the chart associated with a layer from within the layer methods:
-
-```javascript
-// from within a chart definition:
-chart.layer({
-  insert: function(data) {
-    var chartInstance = this.chart();
-  }
-});
-```
-Note you can only retrieve the chart from the layer, not from any selection that could possibly live within a chart's DOM tree.
-
-<hr>
 
 ### `<instance>.trigger(name)`
 
@@ -180,22 +123,20 @@ A reference to this chart (chainable.)
 For example:
 
 ```javascript
-var chart = d3.select("#vis")
-  .append("svg")
-  .chart("MyChart");
+var chart = new koto.MyChart(d3.select('#vis'));
 
-chart.on("AnEvent", function() {
+chart.on('AnEvent', function() {
   // react to said event
 }); 
-chart.on("SomeEvent", function(arg1, arg2) {
+
+chart.on('SomeEvent', function(arg1, arg2) {
   //react to said event
 });
 
-chart.trigger("AnEvent");
-chart.trigger("SomeEvent", 12, 14);
+chart.trigger('AnEvent');
+chart.trigger('SomeEvent', 12, 14);
 ```
 
-<hr>
 
 ### `<instance>.on(name, callback, context)`
 
@@ -218,18 +159,15 @@ A reference to this chart instance (chainable.)
 Example:
 
 ```javascript
-var chart = d3.select("#vis")
-  .append("svg")
-  .chart("MyChart");
+var chart = new koto.MyChart(d3.select('#vis'));
 
-chart.on("SomeEvent", function(arg1, arg2) {
+chart.on('SomeEvent', function(arg1, arg2) {
   //react to said event
 });
 
-chart.trigger("SomeEvent", 12, 14); // => 12,14
-chart.trigger("SomeEvent", 20, 34); // => 20,34
+chart.trigger('SomeEvent', 12, 14); // => 12,14
+chart.trigger('SomeEvent', 20, 34); // => 20,34
 ```
-<hr>
 
 ### `<instance>.once(name, callback, context)`
 
@@ -251,19 +189,16 @@ event indefinitely.
 Example:
 
 ```javascript
-var chart = d3.select("#vis")
-  .append("svg")
-  .chart("MyChart");
+var chart = new koto.MyChart(d3.select('#vis'));
 
-chart.once("SomeEvent", function(arg1, arg2) {
+chart.once('SomeEvent', function(arg1, arg2) {
   //react to said event
   console.log(arg1, arg2);
 });
 
-chart.trigger("SomeEvent", 12, 14); // => 12,14
-chart.trigger("SomeEvent", 20, 34); // (nothing happens)
+chart.trigger('SomeEvent', 12, 14); // => 12,14
+chart.trigger('SomeEvent', 20, 34); // (nothing happens)
 ```
-<hr>
 
 ### `<instance>.off(name, callback, context)`
 
@@ -288,14 +223,12 @@ event with the given context will be unsubscribed.
 * Calling `.off` without any parameters will result in all events being unbound:
 
 ```javascript
-var chart = d3.select("#vis")
-  .append("svg")
-  .chart("MyChart");
+var chart = new koto.MyChart(d3.select('#vis'));
 
-chart.on("AnEvent", function() {
+chart.on('AnEvent', function() {
   // react to said event
 }); 
-chart.on("SomeEvent", function(arg1, arg2) {
+chart.on('SomeEvent', function(arg1, arg2) {
   //react to said event
 });
 
@@ -305,57 +238,50 @@ chart.off(); //unbinds both AnEvent and SomeEvent
 * Calling `.off` with a `name` parameter will result in all events bound to that event name being unbound:
 
 ```javascript
-var chart = d3.select("#vis")
-  .append("svg")
-  .chart("MyChart");
+var chart = new koto.MyChart(d3.select('#vis'));
 
-chart.on("AnEvent", function() {
+chart.on('AnEvent', function() {
   // react to said event
 });
-chart.on("SomeEvent", function(arg1, arg2) {
+chart.on('SomeEvent', function(arg1, arg2) {
   //react to said event
 });
 
-chart.off("AnEvent"); //unbinds AnEvent, but not SomeEvent
+chart.off('AnEvent'); //unbinds AnEvent, but not SomeEvent
 ```
 
 * Calling `.off` with a callback will unbind all events for which that callback is set. A name can be provided but isn't required.
 
 ```javascript
-var chart = d3.select("#vis")
-  .append("svg")
-  .chart("MyChart");
+var chart = new koto.MyChart(d3.select('#vis'));
 
 var callback = function() {
   // react to event
 };
-chart.on("AnEvent", callback);
-chart.on("SomeEvent", callback);
+chart.on('AnEvent', callback);
+chart.on('SomeEvent', callback);
 
-chart.off("SomeEvent", callback); // unbines only the SomeEvent callback
+chart.off('SomeEvent', callback); // unbines only the SomeEvent callback
 chart.off(undefined, callback);   // unbinds both AnEvent and SomeEvent
 ```
 
 * Calling `.off` with a context will unbind all event handlers that have been registered with that context. The `name` and `callback` can be provided but are not required.
 
 ```javascript
-var chart = d3.select("#vis")
-  .append("svg")
-  .chart("MyChart");
+var chart = new koto.MyChart(d3.select('#vis'));
 
 var context = {};
 var callback = function() {
   // react to event
 };
-chart.on("AnEvent", callback, context);
-chart.on("SomeEvent", callback, context);
+chart.on('AnEvent', callback, context);
+chart.on('SomeEvent', callback, context);
 
 chart.off(undefined, undefined, context); // unbinds both AnEvent and SomeEvent
-chart.off("AnEvent", undefined, context); // unbinds AnEvent
+chart.off('AnEvent', undefined, context); // unbinds AnEvent
 chart.off(undefined, callback, context);  // unbinds both AnEvent and SomeEvent
 ```
 
-<hr>
 
 ### `<instance>.layer(name, selection, options)`
 
@@ -392,21 +318,19 @@ data (optionally modified by the chart's `Chart#transform` method.
 1. To create a new layer:
 
 ```javascript
-
-koto.chart("MyChart", function (Chart) {
-  return class MyChart extends Chart {
-    constructor() {
+koto.MyChart = class extends koto.Base {
+  constructor() {
 
     // define a selection that will be used
     // to display our rects
-    var barArea = this.base.append("g")
-      .classed("bars", true);
+    var barArea = this.base.append('g')
+      .classed('bars', true);
 
     // create a new layer on the chart
-    this.layer("bars", barArea, {
+    this.layer('bars', barArea, {
       dataBind: function(data) {
         // return a selection & data binding
-        return this.selectAll("rect")
+        return this.selectAll('rect')
           .data(data);
       },
       insert: function() {
@@ -414,27 +338,24 @@ koto.chart("MyChart", function (Chart) {
         // the appropriate elements. Note we are not actually
         // setting the data-driven attributes here - those happen
         // on the enter event.
-        return this.append("rect");
+        return this.append('rect');
       }
     })
     .on('enter', function () {
       //`this` is the 'enter' selection
     });
   }
-});
+};
 ```
 
 2. To return a layer:
 
 ```javascript
-var chart = d3.select("#vis")
-  .append("svg")
-  .chart("MyChart");
+var chart = new koto.MyChart(d3.select('#vis'));
 
-var barLayer = chart.layer("bars");
+var barLayer = chart.layer('bars');
 ```
 
-<hr>
 
 ### `<instance>.unlayer(name)`
 
@@ -454,27 +375,24 @@ The layer removed by this operation. This layer can be reattached by invoking th
 
 ```javascript
 
-var chart = d3.select("#vis")
-  .append("svg")
-  .chart("MyBarChart");
+var chart = new koto.MyChart(d3.select('#vis'));
 
 // remove layer
-var barLayer = chart.unlayer("bars");
-barLayer.style("display", "none");
+var barLayer = chart.unlayer('bars');
+barLayer.style('display', 'none');
 
 // reattach layer
-chart.layer("bars", barLayer);
+chart.layer('bars', barLayer);
 
 ```
 
-<hr>
 
 ### `<instance>.draw(data)`
 
 **Descripion:**
 
 Update the chart's representation in the DOM, drawing all of its layers and
-any "attachment" charts (as attached via `Chart#attach`).
+any 'attachment' charts (as attached via `Chart#attach`).
 
 **Parameters:**
 
@@ -485,15 +403,12 @@ any "attachment" charts (as attached via `Chart#attach`).
 Example:
 
 ```javascript
-var chart = d3.select("#vis")
-  .append("svg")
-  .chart("MyChart");
+var chart = new koto.MyChart(d3.select('#vis'));
 
 var data = [1,2,3,4];
 chart.draw(data);
 ```
 
-<hr>
 
 ### `<instance>.transform(data)`
 
@@ -516,29 +431,27 @@ Transformed data.
 **Uses:**
 
 ```javascript
-koto.chart("MyChart", function (Chart) {
-  return class MyChart extends Chart {
-    transform: function(data) {
-      return data.values;
-    }
+koto.MyChart = class extends koto.Base {
+  constructor(selection) {
+    super(selection);
   }
-});
+  transform(data) {
+    return data.values;
+  }
+};
 
-var chart = d3.select("#vis")
-  .append("svg")
-  .chart("MyChart");
+var chart = new koto.MyChart(d3.select('#vis'));
 
 chart.draw({ values : [1,2,3] }); // results in [1,2,3] being passed to the
                                   // layers that will utilize the data.
 ```
 
-<hr>
 
 ### `<instance>.attach(attachmentName, chart)`
 
 **Description:**
 
-Register or retrieve an "attachment" Chart. The "attachment" chart's `draw`
+Register or retrieve an 'attachment' Chart. The 'attachment' chart's `draw`
 method will be invoked whenever the containing chart's `draw` method is
 invoked.
 
@@ -556,53 +469,46 @@ For example:
 ```javascript
 
 // Define your chart types
-koto.chart("BarChart", classFn);
-koto.chart("PieChart", classFn);
+koto.BarChart = classFn;
+koto.PieChart = anotherClassFn;
 
-koto.chart.("SuperChart", function (Chart) {
-  return SuperChart extends Chart {
+koto.SuperChart = class extends koto.Base {
   constructor(selection) {
     super(selection);
 
     // initialize a bar chart
-    var bar = this.base.append("g").classed("bar", true)
-      .chart("BarChart");
+    var bar = new koto.BarChart(this.base.append('g').classed('bar', true));
 
     // initialize a pie chart
-    var pie = this.base.append("g").classed("pie", true)
-      .chart("PieChart");
+    var pie = new koto.PieChart(this.base.append('g').classed('pie', true));
 
     // attach both charts to parent chart
-    this.attach("bar", bar);
-    this.attach("pie", pie);
+    this.attach('bar', bar);
+    this.attach('pie', pie);
   }
-});
+};
 
 // Create a super chart instance.
-var chart = d3.select("#vis")
-  .append("svg")
-  .chart("SuperChart");
+var chart = new koto.SuperChart(d3.select('#vis'));
 
 chart.draw([1,2,3]); // will draw both, Bar and Pie charts.
 ```
 
-<hr>
 
 ## Layer
 
-Create a layer using the provided `base`. The layer instance is *not*
-exposed to koto users. Instead, its instance methods are mixed in to the
-`base` selection it describes; users interact with the instance via these
-bound methods.
+Create a layer using the provided `name`, `base` and `options`.
 
-### `<selection>.layer(options)`
+### `<instance>.layer(name, base, options)`
 
 **Description:**
 
-Create a new layer on the d3 selection from which it is called.
+Create a new layer on the `base` selection passed in.
 
 **Parameters:**
 
+* `name` - <string> The name of the layer to reference it by.
+* `base` - <d3 selection> The selection to insert the layer into.
 * `options` - <object> Options to be forwarded to `Layer` constructor. Must include `dataBind` and `insert` methods. May also include an `events` property. See `Chart#layer` for descriptions of those properties.
 
 **Uses:**
@@ -611,23 +517,44 @@ Example:
 
 ```javascript
 // define a layer
-var layer = d3.select("#vis")
-  .append("svg")
-  .layer({
-    dataBind: function(data){
-      return this.selectAll("rect")
-        .data(data);
-    },
-    insert: function() {
-      return this.append("rect");
-    }
-  });
+koto.MyChart = class extends koto.Base {
+  constructor() {
+
+    // define a selection that will be used
+    // to display our rects
+    var barArea = this.base.append('g')
+      .classed('bars', true);
+
+    // create a new layer on the chart
+    this.layer('bars', barArea, {
+      dataBind: function(data) {
+        // return a selection & data binding
+        return this.selectAll('rect')
+          .data(data);
+      },
+      insert: function() {
+        // once the selection has been entered, append
+        // the appropriate elements. Note we are not actually
+        // setting the data-driven attributes here - those happen
+        // on the enter event.
+        return this.append('rect');
+      }
+    })
+    .on('enter', function () {
+      //`this` is the 'enter' selection
+    });
+  }
+};
+
+var chart = new koto.MyChart(d3.select('#vis'));
+
+// get the layer
+var layer = chart.layer('bars');
 
 // render the layer
 layer.draw([1,2,3]);
 ```
 
-<hr>
 
 ### `<instance>.draw(data)`
 
@@ -657,33 +584,51 @@ For example:
 
 ```javascript
 // define a layer
-var layer = d3.select("#vis")
-  .append("svg")
-  .layer({
-    dataBind: function(data){
-      return this.selectAll("rect")
-        .data(data);
-    },
-    insert: function() {
-      return this.append("rect");
-    }
-  });
+koto.MyChart = class extends koto.Base {
+  constructor() {
 
-layer.on('enter', function() {
-  this.attr("x", function(d) { return d.value; })
-});
+    // define a selection that will be used
+    // to display our rects
+    var barArea = this.base.append('g')
+      .classed('bars', true);
+
+    // create a new layer on the chart
+    this.layer('bars', barArea, {
+      dataBind: function(data) {
+        // return a selection & data binding
+        return this.selectAll('rect')
+          .data(data);
+      },
+      insert: function() {
+        // once the selection has been entered, append
+        // the appropriate elements. Note we are not actually
+        // setting the data-driven attributes here - those happen
+        // on the enter event.
+        return this.append('rect');
+      }
+    })
+    .on('enter', function () {
+      //`this` is the 'enter' selection
+    });
+  }
+};
+
+var chart = new koto.MyChart(d3.select('#vis'));
+
+// get the layer
+var layer = chart.layer('bars');
 
 // render the layer
 layer.draw([1,2,3]);
 ```
 
-<hr>
+
 
 ### `<instance>.on(eventName, handler, options)`
 
 **Description:**
 
-Subscribe a handler to a "lifecycle event". These events (and only these
+Subscribe a handler to a 'lifecycle event'. These events (and only these
 events) are triggered when `Layer#draw` is invoked--see that method
 for more details on lifecycle events.
 
@@ -692,42 +637,46 @@ for more details on lifecycle events.
 * `eventName` - <string> Identifier for the lifecycle event for which to subscribe. Allowed events (in order of occurance) are: `update`, `enter`, `merge`, `exit`, `update:transition`,`enter:transition`, `merge:transition` and `exit:transition`.
 * `handler` - <function> callback function
 * `options` - <object> Optional Arguments. Can include:
-  * `chart` - The chart that should be the returned when a callback references `this.chart()`. This is particularly useful when building a single chart that is a combination of several through mixins.
+* `chart` - The chart that should be the returned when a callback references `this.chart()`. This is particularly useful when building a single chart that is a combination of several through mixins.
 
 **Uses:**
 
 Example:
 
 ```javascript
-koto.chart("MyChart", function (Chart) {
-  return class MyChart extends Chart {
-  constructor(selection) {
-    super(selection);
+// define a layer
+koto.MyChart = class extends koto.Base {
+  constructor() {
 
-    // define a new test layer
-    var layer = this.layer("layer1", this.base.append("g"), {
+    // define a selection that will be used
+    // to display our rects
+    var barArea = this.base.append('g')
+      .classed('bars', true);
+
+    // create a new layer on the chart
+    var barLayer = this.layer('bars', barArea, {
       dataBind: function(data) {
-        return this.selectAll("rect")
+        // return a selection & data binding
+        return this.selectAll('rect')
           .data(data);
       },
       insert: function() {
-        return this.append("rect");
+        // once the selection has been entered, append
+        // the appropriate elements. Note we are not actually
+        // setting the data-driven attributes here - those happen
+        // on the enter event.
+        return this.append('rect');
       }
     });
 
-    // bind to the layer's enter event the setting of the actual
-    // position related attribute.
-    layer.on("enter", function() {
-      this.attr("x", function(d) {
-        return d.x;
-      });
+    barLayer.on('enter', function () {
+      //`this` is the 'enter' selection
     });
   }
-  }
-});
+};
 ```
 
-<hr>
+
 
 ### `<instance>.off(eventName, handler)`
 
@@ -751,36 +700,55 @@ For example:
 
 ```javascript
 function randomColor() {
-  var color = Math.random() > 0.5 ? "red" : "papayawhip";
-  this.style("fill", color);
+  var color = Math.random() > 0.5 ? 'red' : 'papayawhip';
+  this.style('fill', color);
 }
-var layer = d3.select("body").append("g").layer({
-  dataBind: function(data) {
-    return this.selectAll("rect")
-      .data(data);
-  },
-  insert: function() {
-    return this.append("rect");
+
+// define a layer
+koto.MyChart = class extends koto.Base {
+  constructor() {
+
+    // define a selection that will be used
+    // to display our rects
+    var barArea = this.base.append('g')
+      .classed('bars', true);
+
+    // create a new layer on the chart
+    var barLayer = this.layer('bars', barArea, {
+      dataBind: function(data) {
+        // return a selection & data binding
+        return this.selectAll('rect')
+          .data(data);
+      },
+      insert: function() {
+        // once the selection has been entered, append
+        // the appropriate elements. Note we are not actually
+        // setting the data-driven attributes here - those happen
+        // on the enter event.
+        return this.append('rect');
+      }
+    });
+
+    // Give a random color to any rectangle that is created within the next 2
+    // seconds.
+    barLayer.on('enter', randomColor);
+
+    setTimeout(function() {
+      barLayer.off('enter', randomColor);
+    }, 2000);
   }
-});
+};
 
-// Give a random color to any rectangle that is created within the next 2
-// seconds.
-layer.on("enter", randomColor);
-
-setTimeout(function() {
-  layer.off("enter", randomColor);
-}, 2000);
 ```
 
-<hr>
+
 
 ### `<instance>.dataBind(data)`
 
 **Description:**
 
 Invoked by `Layer#draw` to join data with this layer's DOM nodes. This
-implementation is "virtual"--it *must* be overridden by Layer instances.
+implementation is 'virtual'--it *must* be overridden by Layer instances.
 
 *Note you will never need to call this method directly. It is invoked as part of the `draw` call.*
 
@@ -788,14 +756,14 @@ implementation is "virtual"--it *must* be overridden by Layer instances.
 
 * `data` - data Value passed to `Layer#draw`
 
-<hr>
+
 
 ### `<instance>.insert()`
 
 **Description:**
 
 Invoked by `Layer#draw in order to insert new DOM nodes into this
-layer's `base`. This implementation is "virtual"--it *must* be overridden by
+layer's `base`. This implementation is 'virtual'--it *must* be overridden by
 Layer instances.
 
 *Note you will never need to call this method directly. It is invoked as part of the `draw` call.*
