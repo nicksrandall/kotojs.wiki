@@ -4,15 +4,11 @@
 
 #### Creation: 
 
-* [[koto|API-Documentation#kotochartname-classfn]]
+* [[koto|API-Documentation#creating-a-koto-chart]]
 
 #### Extension
 
-* [[koto(chartName).extend|API-Documentation#kotochartchartnameextendname-classfn]]
-
-#### Instantiation:
-
-* [[&lt;selection&gt;.chart|API-Documentation#selectionchartchartname]]
+* [[koto[chartName].extend|API-Documentation#kotochartnameextendobject--function]]
 
 #### Instance methods:
 
@@ -20,7 +16,7 @@
 * [[&lt;instance&gt;.on|API-Documentation#instanceonname-callback-context]]
 * [[&lt;instance&gt;.once|API-Documentation#instanceoncename-callback-context]]
 * [[&lt;instance&gt;.off|API-Documentation#instanceoffname-callback-context]]
-* [[&lt;instance&gt;.layer|API-Documentation#instancelayername-selection-options]]
+* [[&lt;instance&gt;.layer|API-Documentation#instancelayername-base-options]]
 * [[&lt;instance&gt;.unlayer|API-Documentation#instanceunlayername]]
 * [[&lt;instance&gt;.draw|API-Documentation#instancedrawdata]]
 * [[&lt;instance&gt;.transform|API-Documentation#instancetransformdata]]
@@ -30,7 +26,7 @@
 
 #### Creation
 
-* [[&lt;selection&gt;.layer|API-Documentation#selectionlayeroptions]]
+* [[&lt;instance&gt;.layer|API-Documentation#instancelayername-base-options]]
 
 #### Instance Methods:
 
@@ -43,7 +39,7 @@
 
 ## Chart
 
-### `Creating a koto chart`
+### Creating a koto chart
 
 **Description:**
 
@@ -283,6 +279,8 @@ chart.off(undefined, callback, context);  // unbinds both AnEvent and SomeEvent
 ```
 
 
+## Layer
+
 ### `<instance>.layer(name, selection, options)`
 
 **Description:**
@@ -492,67 +490,6 @@ koto.SuperChart = class extends koto.Base {
 var chart = new koto.SuperChart(d3.select('#vis'));
 
 chart.draw([1,2,3]); // will draw both, Bar and Pie charts.
-```
-
-
-## Layer
-
-Create a layer using the provided `name`, `base` and `options`.
-
-### `<instance>.layer(name, base, options)`
-
-**Description:**
-
-Create a new layer on the `base` selection passed in.
-
-**Parameters:**
-
-* `name` - <string> The name of the layer to reference it by.
-* `base` - <d3 selection> The selection to insert the layer into.
-* `options` - <object> Options to be forwarded to `Layer` constructor. Must include `dataBind` and `insert` methods. May also include an `events` property. See `Chart#layer` for descriptions of those properties.
-
-**Uses:**
-
-Example:
-
-```javascript
-// define a layer
-koto.MyChart = class extends koto.Base {
-  constructor() {
-
-    // define a selection that will be used
-    // to display our rects
-    var barArea = this.base.append('g')
-      .classed('bars', true);
-
-    // create a new layer on the chart
-    this.layer('bars', barArea, {
-      dataBind: function(data) {
-        // return a selection & data binding
-        return this.selectAll('rect')
-          .data(data);
-      },
-      insert: function() {
-        // once the selection has been entered, append
-        // the appropriate elements. Note we are not actually
-        // setting the data-driven attributes here - those happen
-        // on the enter event.
-        return this.append('rect');
-      }
-    })
-    .on('enter', function () {
-      //`this` is the 'enter' selection
-    });
-  }
-};
-
-var chart = new koto.MyChart(d3.select('#vis'));
-
-// get the layer
-var layer = chart.layer('bars');
-
-// render the layer
-layer.draw([1,2,3]);
 ```
 
 
