@@ -16,7 +16,7 @@
 * [[&lt;instance&gt;.on|API-Documentation#instanceonname-callback-context]]
 * [[&lt;instance&gt;.once|API-Documentation#instanceoncename-callback-context]]
 * [[&lt;instance&gt;.off|API-Documentation#instanceoffname-callback-context]]
-* [[&lt;instance&gt;.layer|API-Documentation#instancelayername-base-options]]
+* [[&lt;instance&gt;.layer|API-Documentation#instancelayername-selection-options]]
 * [[&lt;instance&gt;.unlayer|API-Documentation#instanceunlayername]]
 * [[&lt;instance&gt;.draw|API-Documentation#instancedrawdata]]
 * [[&lt;instance&gt;.transform|API-Documentation#instancetransformdata]]
@@ -26,7 +26,7 @@
 
 #### Creation
 
-* [[&lt;instance&gt;.layer|API-Documentation#instancelayername-base-options]]
+* [[&lt;instance&gt;.layer|API-Documentation#instancelayername-selection-options]]
 
 #### Instance Methods:
 
